@@ -1,4 +1,4 @@
-local ZOOM_FOV = 20.0 -- synsfelt under zoom; lavere tal = mere zoom (normalt ca. 50)
+local ZOOM_FOV = 20.0 
 local SPEED = 10.0    -- hvor hurtigt der zoomes ind og ud
 
 local held, running = false, false
@@ -15,7 +15,6 @@ local function run()
         fov = fov + (wanted - fov) * math.min(1.0, GetFrameTime() * SPEED)
         if not held and math.abs(normal - fov) < 0.5 then break end
 
-        -- samme sted og retning som det normale kamera, kun smallere synsfelt
         local pos, rot = GetGameplayCamCoord(), GetGameplayCamRot(2)
         SetCamCoord(cam, pos.x, pos.y, pos.z)
         SetCamRot(cam, rot.x, rot.y, rot.z, 2)
